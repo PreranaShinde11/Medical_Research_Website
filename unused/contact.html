@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    
+
+</head>
+<body>
+   
+    <div class="container">
+        <div class="contact-form">
+            <h1>Contact Us</h1>
+            <div id="successMessage" class="success-message">
+                Thank you! Your message has been sent successfully.
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+                    <span id="nameError" class="error-message">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                    <span id="emailError" class="error-message">Please enter your email address</span>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject">
+                    <span id="subjectError" class="error-message">Please enter a subject</span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                    <span id="messageError" class="error-message">Please enter your message</span>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <ul>
+                <li>1234 Example Street, City, Country</li>
+                <li>Phone: +1 234 567 8900</li>
+                <li>Email: info@example.com</li>
+                <li>Hours: Mon-Fri 9:00 AM - 5:00 PM</li>
+            </ul>
+            <h2>Follow Us</h2>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">LinkedIn</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Get all form fields
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            
+            // Reset all error states
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => element.style.display = 'none');
+            
+            const inputs = [name, email, subject, message];
+            inputs.forEach(input => input.classList.remove('form-error'));
+            
+            // Validate all fields
+            let isValid = true;
+            
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!email.value.trim()) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!subject.value.trim()) {
+                document.getElementById('subjectError').style.display = 'block';
+                subject.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                message.classList.add('form-error');
+                isValid = false;
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Clear form
+                this.reset();
+                
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+    </body>
+    </html>

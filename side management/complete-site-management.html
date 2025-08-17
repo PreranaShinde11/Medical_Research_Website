@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-section {
+            background-color: #f8f9fa;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .header-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .main-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 0 30px;
+            margin-bottom: 40px;
+        }
+
+        .doctor-image {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .content-right {
+            flex: 1;
+        }
+
+        .feature-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background-color: #40e0d0;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .icon.management {
+            background-color: #2196f3;
+        }
+
+        .icon.recruitment {
+            background-color: #4caf50;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .italic-text {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .recruitment-list {
+            list-style: none;
+            margin: 15px 0;
+            padding-left: 15px;
+        }
+
+        .recruitment-list li {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .recruitment-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>Site Management</h1>
+            <p class="header-text">
+                Our extensive database of Principal Investigators, leading hospitals and research centers allows us to access special populations to fulfill your protocol requirements and ensure rapid recruitment of eligible study subjects. We provide following solutions for site management
+            </p>
+        </div>
+
+        <!-- Main Content Section with Doctor Image -->
+        <div class="main-content">
+            <div class="doctor-image">
+                <img src="img-1.jpg" alt="Female doctor in white coat">
+            </div>
+
+            <div class="content-right">
+                <div class="feature-section">
+                    <div class="icon"></div>
+                    <div class="content">
+                        <h2>Site Start up</h2>
+                        <p>Genesis Research focuses around fast start-up and ensures that the various processes involved in a typical start-up of clinical trial has been documented, simplified. Continuous improvement techniques are also used to further shorten start-up activities...</p>
+                        <p>Amongst these processes, the data collection process from sites is completely stream-lined so that the customer has a single-point of contact for reaching out to all sites in the Genesis Research network.</p>
+                        <p>Genesis Research can contract with the customer directly, and has already developed individual contracts with each of the sites where it operates from. This can help shorten the contracting process dramatically. However, each customer can have specific contract language they want and this can also be managed centrally across the network of sites.</p>
+                        <p class="italic-text">To assess your trial's likelihood of success at our sites, we perform a Protocol Feasibility Assessment at no cost.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trial Management Section -->
+        <div class="feature-section">
+            <div class="icon management"></div>
+            <div class="content">
+                <h2>Trial Management</h2>
+                <p>Genesis Research can take responsibility for choosing the right sites for your protocol, helping start the study in quick time and then helping in driving enrollment with the PI at each site ensuring good quality patient data from each of the sites. Genesis Research has entered into agreements with a large number of sites across the regions we operate in. We ensure that these sites are prepared with basic physical infrastructure, well-functioning ethics processes and experienced investigators and site staff.</p>
+                <p>Once a project is contracted by Genesis Research, a single point of accountability is created within the organization and trained resources are deployed at the selected sites for the study. The resources at site are supported and guided by experienced people whose responsibility is to make sure the processes are adhered to in letter and spirit, and to establish a connection with the investigator at each site.</p>
+            </div>
+        </div>
+
+        <!-- Patient Recruitment Section -->
+        <div class="feature-section">
+            <div class="icon recruitment"></div>
+            <div class="content">
+                <h2>Patient Recruitment and Retention</h2>
+                <p>Genesis Research has developed and continued to evolve, therapeutically customized patient recruitment processes in consultation with medical professionals in each region of our operation. This helps in adapting these processes for local nuances and in keeping with the medical protocol in each region. These cover a wide variety of options that can be pursued by the investigator i.e.</p>
+                
+                <ul class="recruitment-list">
+                    <li>Addition of co-investigators who can refer their patients into the trial, using the same infrastructure and same cost structure, to make the site more productive</li>
+                    <li>Creation of a database at the site so that various patient parameters can be entered and maintained over a period of time, and then screening is easier for the investigators - especially for complicated protocols</li>
+                    <li>Working with social workers and nurses to reach out into the community and promote the adoption of clinical trials</li>
+                </ul>
+
+                <p>Genesis Research has also been effective in maintaining high retention of the subjects in every trial. This has been possible because of close working with the investigator to understand the potential drop out reasons, manage those risks on a pro-active manner and to communicate on a regular basis with subjects in the trial.</p>
+                
+                <p>There have been studies where Genesis Research staff members have visited subject homes to clarify issues with the family and / or the community and bring the subjects back into the trial. Patient recruitment services are provided as part of the full trial management service, but for special cases, this could be offered as a stand-alone service.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

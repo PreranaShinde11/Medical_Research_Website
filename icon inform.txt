@@ -1,0 +1,4 @@
+ri-virus-line ---- for oncology
+ri-drop-line-------diabetes
+ri-lungs-line----respiration
+ri-rpg-crossed-bones-----orthopedics

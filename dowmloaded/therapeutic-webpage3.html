@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Research - Therapeutic Areas</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        :root {
+            --maincolor: #2ec8a6;
+            --secondcolor: #f8a803;
+            --thirdcolor: #f4ab01;
+            --textcolor: #4A5764;
+            --primary-color: #12ac8e;
+            --primary-color-dark: #0d846c;
+            --primary-color-light: #e9f7f7;
+            --secondary-color: #fb923c;
+            --text-dark: #333333;
+            --text-light: #767268;
+            --white: #ffffff;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: all .2s linear;
+            font-family: "Inter", sans-serif;
+        }
+
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+            font-size: 62.5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0.8px;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.7rem 7%;
+            width: 100%;
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+            z-index: 1000;
+            background-color: white !important;
+        }
+
+        .navbar a {
+            color: var(--textcolor);
+            font-size: 1.7rem;
+            margin: 1rem;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover {
+            color: var(--maincolor);
+        }
+
+        .navbar a::after {
+            content: "";
+            background-color: var(--maincolor);
+            width: 0;
+            position: absolute;
+            height: 0.2rem;
+            left: 0;
+            margin-top: 0.5rem;
+            top: 100%;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .right-icons .btn {
+            padding: 1.2rem 2rem;
+            font-size: 1.7rem;
+            background: var(--maincolor);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 0.8rem;
+        }
+
+        .right-icons .btn:hover {
+            background-color: var(--secondcolor);
+        }
+
+        .container {
+            margin-top: 10rem;
+            padding: 0 7%;
+        }
+
+        h1 {
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            font-size: 3.2rem;
+        }
+
+        .description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 5rem;
+            font-size: 1.6rem;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            text-align: center;
+            flex: 0 0 calc(33.333% - 2rem);
+            box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            width: 6rem;
+            height: 6rem;
+            background-color: rgba(46, 209, 181, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .icon span {
+            font-size: 3rem;
+            color: var(--maincolor);
+        }
+
+        .card h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            line-height: 1.5;
+            font-size: 1.6rem;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                flex: 0 0 calc(50% - 2rem);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                flex: 0 0 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#service">Service</a>
+            <a href="#therapeutic">Therapeutic Areas</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="right-icons">
+            <a href="#appointment" class="btn">Make Appointment</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Exposure to Therapeutic Areas</h1>
+        <p class="description">
+            Genesis Research has developed and maintained a detailed listing of investigators in the regions of operation. This listing includes basic information like experience and infrastructure available in various institutions, and also detailed information like patient throughput across various stages of progression. All of this information is collated from sites where Genesis Research operates and has an agreement, as well as combined from information that is publicly available. This information is renewed every six months. Genesis Research has amassed a level of expertise that enables us to manage complex global clinical trials across all therapeutic areas and indications.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Oncology</h3>
+                <p>Understand cancer biology, develop new treatments, and improve diagnostics to enhance patient outcomes.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Diabetes (Endocrinology)</h3>
+                <p>Aims to understand insulin regulation, improve treatments, and advance prevention strategies.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Respiratory</h3>
+                <p>Focuses on understanding lung diseases, improving treatments, and developing preventive measures for better respiratory health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Orthopedics</h3>
+                <p> focuses on understanding musculoskeletal disorders, improving treatments and advancing rehabilitation techniques.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Rheumatoid Arthritis</h3>
+                <p> aims to understand immune dysfunction, develop targeted therapies, and improve diagnosis and treatment.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Ankylosis Spondylysis</h3>
+                <p>aims to understand spinal inflammation, develop treatments, and improve diagnosis.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Psoriatic Arthritis</h3>
+                <p> aims to understand immune dysfunction, develop targeted therapies, and improve diagnosis and treatment.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Reactive arthritis</h3>
+                <p>Aims to understand insulin regulation, improve treatments, and advance prevention strategies.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>SLE</h3>
+                <p> aims to understand immune dysfunction, develop targeted therapies, and improve diagnosis and management.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Scleroderma</h3>
+                <p> aims to understand immune dysfunction, develop treatments, and improve diagnosis.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Stills</h3>
+                <p>aims to understand inflammation, develop therapies, and improve diagnosis and management.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Fibromyalgia</h3>
+                <p>aims to understand pain mechanisms, develop treatments, and improve diagnosis and management.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>General Medicine</h3>
+                <p>Our thorough assessments and expert evaluations help you stay
+                    proactive about your health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Gynecology</h3>
+                <p>Experience comprehensive oral care with Dentistry. Trust us to keep
+                    your smile healthy and bright.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Pediatrics (Vaccine Trials)</h3>
+                <p>Accurate Diagnostics, Swift Results: Experience top-notch Laboratory
+                    Testing at our facility.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>HIV Trials</h3>
+                <p>Our thorough assessments and expert evaluations help you stay
+                    proactive about your health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Gastroenterology</h3>
+                <p>Experience comprehensive oral care with Dentistry. Trust us to keep
+                    your smile healthy and bright.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Urology</h3>
+                <p> Accurate Diagnostics, Swift Results: Experience top-notch Laboratory
+                    Testing at our facility.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Cardiology</h3>
+                <p> Our thorough assessments and expert evaluations help you stay
+                    proactive about your health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Plastic Surgery</h3>
+                <p>Experience comprehensive oral care with Dentistry. Trust us to keep
+                    your smile healthy and bright.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Nephrology</h3>
+                <p>Accurate Diagnostics, Swift Results: Experience top-notch Laboratory
+                    Testing at our facility.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Surgical Trials</h3>
+                <p> Our thorough assessments and expert evaluations help you stay
+                    proactive about your health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Dermatology</h3>
+                <p>Experience comprehensive oral care with Dentistry. Trust us to keep
+                    your smile healthy and bright.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Ophthalmology</h3>
+                <p>Accurate Diagnostics, Swift Results: Experience top-notch Laboratory
+                    Testing at our facility.</p>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-hospital-line"></i></span>
+                </div>
+                <h3>Ent and other therapeutic areas</h3>
+                <p> Our thorough assessments and expert evaluations help you stay
+                    proactive about your health.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-heart-pulse-line"></i></span>
+                </div>
+                <h3>Sjogren</h3>
+                <p>aims to understand immune dysfunction, develop treatments, and improve diagnosis.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span><i class="ri-lungs-line"></i></span>
+                </div>
+                <h3>Respiratory</h3>
+                <p>Focuses on understanding lung diseases, improving treatments, and developing preventive measures for better respiratory health.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

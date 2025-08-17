@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Form</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        :root {
+            --maincolor: #2ec8a6;
+            --secondcolor: #f8a803;
+            --textcolor: #4A5764;
+            --primary-color: #12ac8e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 7%;
+            background-color: white !important;
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .navbar a {
+            color: var(--textcolor);
+            font-size: 1.0rem;
+            margin: 1rem;
+            text-decoration: none;
+            position: relative;
+            text-transform: capitalize;
+        }
+
+        .navbar a:hover {
+            color: var(--maincolor);
+        }
+
+        .navbar a::after {
+            content: "";
+            background-color: var(--maincolor);
+            width: 0;
+            position: absolute;
+            height: 0.1rem;
+            left: 0;
+            margin-top: 0.5rem;
+            top: 100%;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        #menu-bars{
+            color: var(--textcolor);
+            font-size: 2.5rem;
+            cursor: pointer;
+            margin-right: 1rem;
+            display: none;
+        }
+            #menu-bars:hover{
+            color: var(--maincolor);
+        }
+       
+
+       .right-icons .btn{
+            background-color: #38d9a9;
+            color: white;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+
+        .right-icons .btn:hover {
+            background-color: var(--secondcolor);
+        }
+
+        
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  color: #4A5568;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #F7FAFC;
+}
+
+        /* Main Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 30px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .form-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .info-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 20px 0 10px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .date-time-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .send-message {
+            background: var(--maincolor);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .send-message:hover {
+            background: var(--secondcolor);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .business-hours {
+            margin: 15px 0;
+        }
+
+        .business-hours p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .info-list li {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+/*----footer-----*/
+.footer-container {
+    background-color: #f5f5f5;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.footer-section h3 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.footer-section p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+.contact-icon {
+    width: 20px;
+    height: 20px;
+    background-color: #666;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.location-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.location-list li {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 12px;
+}
+/*----footer end ----*/
+
+        .info-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--maincolor);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 1.5rem;
+                flex-direction: column;
+            }
+
+            .navbar {
+                margin: 1rem 0;
+            }
+
+            .navbar a {
+                font-size: 1.4rem;
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo31.png" alt="Hospital Logo">
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <div class="dropdown">
+                <a href="#service">Service</a>
+                <div class="dropdown-content">
+                  <a href="#service1">Service 1</a>
+                  <a href="#service2">Service 2</a>
+                  <a href="#service3">Service 3</a>
+                </div>
+              </div>
+            <a href="therapeutic.html">Therapeutic Areas</a>
+            <a href="careers-page.html">Careers</a>
+            <a href="contact_appointment.html">Contact Us</a>
+        </nav>
+
+        <div class="right-icons">
+            <div id="menu-bars" class="fas fa-bars"></div>
+            <div class="btn" onclick="window.location.href='appointment-page.html'">Make Appointment</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <div id="successMessage" class="success-message">
+                Thank you for your response ! We'll contact you shortly.
+                <span onclick="closeSuccessMessage()" style="float:right;cursor:pointer;">×</span>
+            </div>
+
+            <h1>Contact Form</h1>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+                    <div id="nameError" class="error-message">Please enter your name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" name="email">
+                    <div id="emailError" class="error-message">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" maxlength="10">
+                    <div id="mobileError" class="error-message">Please enter a valid 10-digit mobile number</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject">
+                    <div id="subjectError" class="error-message">Please enter the Subject</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <input type="text" id="message" name="message">
+                    <div id="messageError" class="error-message">Please enter the Message</div>
+                </div>
+
+                <button type="submit" class="send-message">Send Message</button>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <h2>Appointment Notes</h2>
+            <p class="info-text">You Only Can Book Your Appointment Between 8 AM to 10 PM.</p>
+            <p class="info-text">In Other Times You Can Call Our Ambulance Which Is Available 24/7.</p>
+
+            <h2>Business Hours</h2>
+            <div class="business-hours">
+                <p><strong>Monday-Saturday:</strong> 24/7 Available</p>
+                <p><strong>Sunday:</strong> 4 AM to 11 PM</p>
+            </div>
+
+            <h2>Why Choose Us?</h2>
+            <p class="info-text">All healthcare facilities can be accessed here under one roof, making UNITY Hospital a one point contact for all your healthcare needs.</p>
+
+            <ul class="info-list">
+                <li>24/7 Ambulance Support</li>
+                <li>Eminent and Experienced Doctors</li>
+                <li>Multiple Options For Treatment</li>
+            </ul>
+        </div>
+    </div>
+
+    
+<!-- footer -->
+<footer class="footer-container">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>ADDRESS</h3>
+            <p>Genesis Research, 4/22, E-ward, Near Apporva Hospital,Jadhavawadi, Kolhapur, Maharashtra, India. 416005</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>CONTACT US</h3>
+            <p>Please feel free to contact us, if you require any further information.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    +91 9964403640
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    info@genesisresearch.in
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>OUR LOCATION OF MONITORS/MANAGERS:</h3>
+            <ul class="location-list">
+                <li>Kolhapur</li>
+                <li>Belagavi</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div>©Copyright - Genesis Research. All rights reserved. from 2018</div>
+        <!-- <div>Godlink Software Company</div>-->
+    </div>
+</footer>
+
+    
+<!-- footer ended -->
+
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Reset all error states
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => element.style.display = 'none');
+            
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => input.classList.remove('error'));
+            
+            let isValid = true;
+            
+            // Name validation
+            const name = document.getElementById('name');
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('error');
+                isValid = false;
+            }
+            
+            // Email validation
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('error');
+                isValid = false;
+            }
+            
+            // Subject validation
+            const subject = document.getElementById('subject');
+            if (!subject.value.trim()) {
+                document.getElementById('subjectError').style.display = 'block';
+                subject.classList.add('error');
+                isValid = false;
+            }
+
+            // Message validation
+            const message = document.getElementById('message');
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                message.classList.add('error');
+                isValid = false;
+            }
+            
+            // Mobile validation
+            const mobile = document.getElementById('mobile');
+            if (!mobile.value.trim() || mobile.value.length !== 10 || !/^\d+$/.test(mobile.value)) {
+                document.getElementById('mobileError').style.display = 'block';
+                mobile.classList.add('error');
+                isValid = false;
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                this.reset();
+                
+                // Scroll to top to see success message
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        function closeSuccessMessage() {
+            document.getElementById('successMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

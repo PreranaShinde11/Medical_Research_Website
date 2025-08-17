@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --maincolor: #2ec8a6;
+            --secondcolor: #f8a803;
+            --textcolor: #4A5764;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 7%;
+            width: 100%;
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+            z-index: 1000;
+            background-color: white !important;
+        }
+
+        .logo {
+            width: 150px;
+        }
+
+        .logo img {
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: var(--textcolor);
+            font-size: 1.7rem;
+            margin: 1rem;
+            position: relative;
+            transition: 0.5s;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            color: var(--maincolor);
+        }
+
+        .navbar a::after {
+            content: "";
+            background-color: var(--maincolor);
+            width: 0;
+            position: absolute;
+            height: 0.2rem;
+            left: 0;
+            margin-top: 0.5rem;
+            top: 100%;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .right-icons .header-btn {
+            padding: 1.2rem 2rem;
+            font-size: 1.7rem;
+            background: var(--maincolor);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 0.8rem;
+        }
+
+        .right-icons .header-btn:hover {
+            background-color: var(--secondcolor);
+        }
+
+        #menu-bars {
+            display: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            margin: 120px 40px 40px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+
+        .contact-form, .contact-info {
+            width: 48%;
+        }
+
+        .contact-form h1, .contact-info h2 {
+            color: var(--maincolor);
+            border-bottom: 2px solid var(--maincolor);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--textcolor);
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--maincolor);
+            box-shadow: 0 0 0 2px rgba(46, 200, 166, 0.2);
+            outline: none;
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, var(--maincolor), #25a085);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 0 20px;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #25a085, var(--maincolor));
+        }
+
+        .send-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .send-btn svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .send-btn:hover svg {
+            transform: translateX(5px);
+        }
+
+        .btn-text {
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .contact-info ul li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            color: var(--textcolor);
+        }
+
+        .contact-info ul li:before {
+            content: '✔';
+            color: var(--maincolor);
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .contact-info a {
+            color: var(--maincolor);
+            text-decoration: none;
+            font-size: 1.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--secondcolor);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .error-message {
+            color: #ff3333;
+            font-size: 1.4rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-error {
+            border-color: #ff3333 !important;
+            background-color: #fff2f2;
+        }
+
+        @keyframes click {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .clicked {
+            animation: click 0.2s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 55%;
+            }
+
+            .container {
+                flex-direction: column;
+                margin: 100px 20px 20px;
+                padding: 20px;
+            }
+
+            .contact-form, .contact-info {
+                width: 100%;
+            }
+
+            .contact-info {
+                margin-top: 30px;
+            }
+
+            .right-icons {
+                display: flex;
+                align-items: center;
+            }
+
+            #menu-bars {
+                display: initial;
+            }
+
+            header {
+                padding: 2rem;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                height: 100vh;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                transition: 0.5s;
+            }
+
+            .navbar.active {
+                left: 0;
+            }
+
+            .navbar a {
+                display: block;
+                margin: 2rem;
+                padding: 1rem;
+                border: 1px solid var(--textcolor);
+            }
+
+            .send-btn {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="/api/placeholder/150/50" alt="Logo">
+        </div>
+        <nav class="navbar">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Service</a>
+            <a href="#">Therapeutic Areas</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact Us</a>
+        </nav>
+        <div class="right-icons">
+            <div id="menu-bars" class="fas fa-bars"></div>
+            <a href="#" class="header-btn">Make Appointment</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="contact-form">
+            <h1>Contact Us</h1>
+            <div id="successMessage" class="success-message">
+                Thank you! Your message has been sent successfully.
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                    <span id="nameError" class="error-message">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email">
+                    <span id="emailError" class="error-message">Please enter a valid email address</span>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="Enter subject">
+                    <span id="subjectError" class="error-message">Please enter a subject</span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Enter your message"></textarea>
+                    <span id="messageError" class="error-message">Please enter your message</span>
+                </div>
+                <button type="submit" class="send-btn">
+                    <span class="btn-text">Send Message</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <ul>
+                <li>1234 Example Street, City, Country</li>
+                <li>Phone: +1 234 567 8900</li>
+                <li>Email: info@example.com</li>
+                <li>Hours: Mon-Fri 9:00 AM - 5:00 PM</li>
+            </ul>
+            <h2>Follow Us</h2>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">LinkedIn</a></li>
+                <li><a href="#">Instagram</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBar = document.querySelector('#menu-bars');
+        const navbar = document.querySelector('.navbar');
+
+        menuBar.onclick = () => {
+            menuBar.classList.toggle('fa-times');
+            navbar.classList.toggle('active');
+        };
+
+        // Form validation and submission
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            const button = document.querySelector('.send-btn');
+            
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => element.style.display = 'none');
+            
+            const inputs = [name, email, subject, message];
+            inputs.forEach(input => input.classList.remove('form-error'));
+            
+            let isValid = true;
+            
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!email.value.trim() || !email.value.includes('@')) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!subject.value.trim()) {
+                document.getElementById('subjectError').style.display = 'block';
+                subject.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                message.classList.add('form-error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                button.classList.add('clicked');
+                setTimeout(() => {
+                    button.classList.remove('clicked');
+                }, 200);
+
+                document.getElementById('successMessage').style.display = 'block';
+                this.reset();
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

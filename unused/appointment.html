@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Form</title>
+	<link rel="stylesheet" href="appointment.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+</head>
+<body>
+	
+    <div class="container">
+        <div class="form-container">
+            <h1>Appointment Form</h1>
+            <div id="successMessage" class="success-message">
+                Congratulations! Your Appointment has been booked successfully.
+                <span class="close-btn" onclick="closeSuccessMessage()">×</span>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+                    <span id="nameError" class="error-message">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email">
+                    <span id="emailError" class="error-message">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="purpose">Purpose Of Appointment</label>
+                    <input type="text" id="purpose" name="purpose">
+                    <span id="purposeError" class="error-message">Please enter appointment purpose</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" maxlength="10">
+                    <span id="mobileError" class="error-message">Please enter a valid 10-digit mobile number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department">
+                        <option value="">Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                    </select>
+                    <span id="departmentError" class="error-message">Please select a department</span>
+                </div>
+
+                <div class="time-date-container">
+                    <div class="form-group">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" name="date">
+                        <span id="dateError" class="error-message">Please select a date</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Select Time</label>
+                        <select id="time" name="time">
+                            <option value="">Select Time</option>
+                            <option value="8 AM - 10 AM">8 AM - 10 AM</option>
+                            <option value="10 AM - 12 PM">10 AM - 12 PM</option>
+                            <option value="2 PM - 4 PM">2 PM - 4 PM</option>
+                            <option value="4 PM - 6 PM">4 PM - 6 PM</option>
+                        </select>
+                        <span id="timeError" class="error-message">Please select a time slot</span>
+                    </div>
+                </div>
+
+                <button type="submit">Send message</button>
+            </form>
+        </div>
+
+        <div class="info-container">
+            <h2>Appointment Notes</h2>
+            <p>You Only Can Book Your Appointment Between 8 AM to 10 PM.</p>
+            <p>In Other Times You Can Call Our Ambulance Which Is Available 24/7.</p>
+
+            <h2>Business Hours</h2>
+            <p><strong>Monday-Saturday:</strong> 24/7 Available</p>
+            <p><strong>Sunday:</strong> 4 AM to 11 PM</p>
+
+            <h2>Why Choose Us?</h2>
+            <p>All healthcare facilities can be accessed here under one roof, making UNITY Hospital a one point contact for all your healthcare needs.</p>
+
+            <ul class="info-list">
+                <li>24/7 Ambulance Support</li>
+                <li>Eminent and Experienced Doctors</li>
+                <li>Multiple Options For Treatment</li>
+            </ul>
+        </div>
+
+
+		<script>
+			document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+				event.preventDefault();
+				
+				// Reset all error states
+				const errorElements = document.querySelectorAll('.error-message');
+				errorElements.forEach(element => element.style.display = 'none');
+				
+				const inputs = document.querySelectorAll('input, select');
+				inputs.forEach(input => input.classList.remove('error'));
+				
+				let isValid = true;
+				
+				// Name validation
+				const name = document.getElementById('name');
+				if (!name.value.trim()) {
+					document.getElementById('nameError').style.display = 'block';
+					name.classList.add('error');
+					isValid = false;
+				}
+				
+				// Email validation
+				const email = document.getElementById('email');
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!email.value.trim() || !emailRegex.test(email.value)) {
+					document.getElementById('emailError').style.display = 'block';
+					email.classList.add('error');
+					isValid = false;
+				}
+				
+				// Purpose validation
+				const purpose = document.getElementById('purpose');
+				if (!purpose.value.trim()) {
+					document.getElementById('purposeError').style.display = 'block';
+					purpose.classList.add('error');
+					isValid = false;
+				}
+				
+				// Mobile validation
+				const mobile = document.getElementById('mobile');
+				if (!mobile.value.trim() || mobile.value.length !== 10 || !/^\d+$/.test(mobile.value)) {
+					document.getElementById('mobileError').style.display = 'block';
+					mobile.classList.add('error');
+					isValid = false;
+				}
+				
+				// Department validation
+				const department = document.getElementById('department');
+				if (!department.value) {
+					document.getElementById('departmentError').style.display = 'block';
+					department.classList.add('error');
+					isValid = false;
+				}
+				
+				// Date validation
+				const date = document.getElementById('date');
+				if (!date.value) {
+					document.getElementById('dateError').style.display = 'block';
+					date.classList.add('error');
+					isValid = false;
+				}
+				
+				// Time validation
+				const time = document.getElementById('time');
+				if (!time.value) {
+					document.getElementById('timeError').style.display = 'block';
+					time.classList.add('error');
+					isValid = false;
+				}
+				
+				// If all validations pass
+				if (isValid) {
+					document.getElementById('successMessage').style.display = 'block';
+					this.reset();
+					
+					// Scroll to top to see success message
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				}
+			});
+	
+			function closeSuccessMessage() {
+				document.getElementById('successMessage').style.display = 'none';
+			}
+	
+			// Set minimum date to today
+			const dateInput = document.getElementById('date');
+			const today = new Date().toISOString().split('T')[0];
+			dateInput.min = today;
+		</script>
+    </div>
+	</body>
+	</html>

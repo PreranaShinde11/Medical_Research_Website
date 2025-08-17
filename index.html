@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Research</title>
+
+ 
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-thin-rounded/css/uicons-thin-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body> 
+
+    <header>
+        
+        <div class="logo"><img src="images/logo31.png" alt=""></div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <div class="dropdown">
+                <a href="#service">Service</a>
+                <div class="dropdown-content">
+                  <a href="#service1">Service 1</a>
+                  <a href="#service2">Service 2</a>
+                  <a href="#service3">Service 3</a>
+                </div>
+              </div>
+            <a href="therapeutic.html">Therapeutic Areas</a>
+            <a href="careers-page.html">Careers</a>
+            <a href="contact_appointment.html">Contact Us</a>
+        </nav>
+        <div class="right-icons">
+           
+            <div class="btn" onclick="window.location.href='appointment-page.html'">Make Appointment</div>
+            <div id="menu-bars" class="fas fa-bars"></div>
+        </div>
+
+    </header>
+
+    
+    <!-- header section ended -->
+
+    <!-- Home section started -->
+
+    <div class="main-home">
+
+        <div class="home">
+            <div class="home-left-content">
+             
+                <h2>Welcome to Genesis Research</h2>
+                <p class="lorem">The Best Quality Study Management Organization</p>
+            
+                    <div class="home-btn">
+                        <a href="">Read More</a>
+                        <a class="homebtnsec" href="appointment-page.html">Appointment</a>
+                    </div>
+                    
+                </div>
+
+            
+        </div>
+    </div>
+<!--  Services -->
+   <div class="technology">
+        <div class="main-technology">
+            
+            <div class="inner-technology">
+                <span></span>
+                <i class="fi fi-tr-hands-heart"></i>
+                <h2>Site Management</h2>
+                <p>Our exten and research centers alll requirements and ensure rapid recruitment of eligible study subjects. </p>
+            
+                
+            </div>
+
+            <div class="inner-technology">
+                <span></span>
+                <i class="fi fi-rr-doctor"></i>
+                <h2>Independent study monitoring / Audit</h2>
+                <p>We provide Independent study monitoring services to clients lacking infrastructure, s.</p>
+            </div>
+
+            <div class="inner-technology">
+                <span></span>
+                <i class="fi fi-tr-user-md"></i>
+                <h2>Ethics committee Registration and training</h2>
+                <p>Our Delmont hospital utilizes state of the art technology and employs a team of true experts.</p>
+            </div>
+
+            
+        </div>
+    </div>
+
+<!-- service section ends -->
+
+<!-- About us -->
+<section class="section__container about__container" id="about">
+    <div class="about__content">
+      <h2 class="section__header">About Us</h2>
+      <p>
+        Genesis Research is a Clinical Research Site Management Organization for 
+        global and Indian biopharmaceutical sponsors to optimize drug development.
+         We offer site management services, project management and patient recruitment 
+         strategies and deliver efficient, predictable, auditable and ethical clinical 
+         trials Along with our innovative approaches, creative problem solving, and 
+         dedicated professionals; transparency in operations is a key factor in building 
+         quality and trust with our clients.
+      </p>
+      <p>
+        Genesis Research is Site Management (SMO) service provides highly qualified and 
+        experienced Study Coordinators (SCs) and Site Management Associates (SMAs) to help 
+        support both principal investigators and sponsors.
+      </p>
+      <p>
+        Through our SMO service, we provide principal investigators with trained SCs to 
+        assist with daily clinical trial activity and patient recruitment; and sponsors 
+        with experienced SMAs to provide clinical trial site management and ethics committee support.
+      </p>
+      <div class="home-btn">
+        <a href="about.html">Read More</a>
+        
+    </div>
+    </div>
+    <div class="about__image">
+      <img src="images/about.jpg" alt="about" />
+    </div>
+  </section>
+
+  <!-- about us -->
+
+
+
+
+
+
+<!-- footer -->
+<footer class="footer-container">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>ADDRESS</h3>
+            <p>Genesis Research, 4/22, E-ward, Near Apporva Hospital,Jadhavawadi, Kolhapur, Maharashtra, India. 416005</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>CONTACT US</h3>
+            <p>Please feel free to contact us, if you require any further information.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    +91 9964403640
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    info@genesisresearch.in
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>OUR LOCATION OF MONITORS/MANAGERS:</h3>
+            <ul class="location-list">
+                <li>Kolhapur</li>
+                <li>Belagavi</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div>©Copyright - Genesis Research. All rights reserved. from 2018</div>
+       <!-- <div>Godlink Software Company</div>-->
+    </div>
+</footer>
+
+    
+<!-- footer ended -->
+
+
+<script src="script.js"></script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Create the dropdown menu
+        const dropdownMenu = document.createElement('div');
+        dropdownMenu.classList.add('dropdown-menu');
+        
+        // Add dropdown items
+        const services = [
+            { name: 'Service 1', link: '#service1' },
+            { name: 'Service 2', link: '#service2' },
+            { name: 'Service 3', link: '#service3' },
+            { name: 'Service 4', link: '#service4' },
+        ];
+    
+        services.forEach(service => {
+            const link = document.createElement('a');
+            link.href = service.link;
+            link.textContent = service.name;
+            dropdownMenu.appendChild(link);
+        });
+    
+        // Get the "Service" link
+        const serviceLink = document.getElementById('service-link');
+        
+        // Add the dropdown menu after the Service link
+        serviceLink.parentElement.insertBefore(dropdownMenu, serviceLink.nextSibling);
+        
+        // Show dropdown menu on hover
+        serviceLink.addEventListener('mouseenter', function() {
+            dropdownMenu.style.display = 'block';
+        });
+    
+        // Hide dropdown menu when mouse leaves the Service link or dropdown
+        serviceLink.addEventListener('mouseleave', function() {
+            dropdownMenu.style.display = 'none';
+        });
+    
+        dropdownMenu.addEventListener('mouseenter', function() {
+            dropdownMenu.style.display = 'block';
+        });
+    
+        dropdownMenu.addEventListener('mouseleave', function() {
+            dropdownMenu.style.display = 'none';
+        });
+    });
+
+
+
+    /*---------------------------*/
+    document.addEventListener('DOMContentLoaded', function() {
+    const menuBars = document.getElementById('menu-bars');
+    const navbar = document.querySelector('.navbar');
+
+    menuBars.addEventListener('click', function() {
+        navbar.classList.toggle('active');
+        // Toggle icon between bars and times (X)
+        this.classList.toggle('fa-bars');
+        this.classList.toggle('fa-times');
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.navbar a').forEach(link => {
+        link.addEventListener('click', function() {
+            navbar.classList.remove('active');
+            menuBars.classList.add('fa-bars');
+            menuBars.classList.remove('fa-times');
+        });
+    });
+});
+       
+
+    </script>
+    
+
+</body>
+</html>

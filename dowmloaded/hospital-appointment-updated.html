@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        :root {
+            --maincolor: #2ec8a6;
+            --secondcolor: #f8a803;
+            --textcolor: #4A5764;
+            --primary-color-light: #e9f7f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.7rem 7%;
+            background-color: white;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .navbar a {
+            color: var(--textcolor);
+            font-size: 1.7rem;
+            text-decoration: none;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover {
+            color: var(--maincolor);
+        }
+
+        .navbar a::after {
+            content: "";
+            background-color: var(--maincolor);
+            width: 0;
+            height: 0.2rem;
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            transition: 0.5s;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--textcolor);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 1.4rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f7fafc;
+        }
+
+        .right-icons .btn {
+            padding: 1.2rem 2rem;
+            font-size: 1.7rem;
+            background: var(--maincolor);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.8rem;
+            cursor: pointer;
+        }
+
+        .right-icons .btn:hover {
+            background-color: var(--secondcolor);
+        }
+
+        /* Main Content Styles */
+        body {
+            padding-top: 100px; /* Account for fixed header */
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .form-container {
+            flex: 2;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-container {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #333;
+            border-bottom: 2px solid var(--maincolor);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            font-size: 14px;
+        }
+
+        .time-date-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            background-color: var(--maincolor);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: var(--secondcolor);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #666;
+        }
+
+        .info-list li:before {
+            content: '✓';
+            color: var(--maincolor);
+            position: absolute;
+            left: 0;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .navbar {
+                display: none;
+            }
+            
+            header {
+                padding: 1rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo31.png" alt="Logo">
+        </div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <div class="dropdown">
+                <a href="#service">Service</a>
+                <div class="dropdown-content">
+                    <a href="#service1">Service 1</a>
+                    <a href="#service2">Service 2</a>
+                    <a href="#service3">Service 3</a>
+                </div>
+            </div>
+            <a href="Therapeutic.html">Therapeutic Areas</a>
+            <a href="career.html">Careers</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+
+        <div class="right-icons">
+            <a href="#" class="btn">Make Appointment</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Appointment Form</h1>
+            <div id="successMessage" class="success-message">
+                Congratulations! Your Appointment has been booked successfully.
+                <span class="close-btn" onclick="closeSuccessMessage()">×</span>
+            </div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                    <span id="nameError" class="error-message">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                    <span id="emailError" class="error-message">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="purpose">Purpose Of Appointment</label>
+                    <input type="text" id="purpose" name="purpose" required>
+                    <span id="purposeError" class="error-message">Please enter appointment purpose</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" maxlength="10" required>
+                    <span id="mobileError" class="error-message">Please enter a valid 10-digit mobile number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                    </select>
+                    <span id="departmentError" class="error-message">Please select a department</span>
+                </div>
+
+                <div class="time-date-container">
+                    <div class="form-group">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" name="date" required>
+                        <span id="dateError" class="error-message">Please select a date</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Select Time</label>
+                        <select id="time" name="time" required>
+                            <option value="">Select Time</option>
+                            <option value="8 AM - 10 AM">8 AM - 10 AM</option>
+                            <option value="10 AM - 12 PM">10 AM - 12 PM</option>
+                            <option value="2 PM - 4 PM">2 PM - 4 PM</option>
+                            <option value="4 PM - 6 PM">4 PM - 6 PM</option>
+                        </select>
+                        <span id="timeError" class="error-message">Please select a time slot</span>
+                    </div>
+                </div>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <div class="info-container">
+            <h2>Appointment Notes</h2>
+            <p>You Only Can Book Your Appointment Between 8 AM to 10 PM.</p>
+            <p>In Other Times You Can Call Our Ambulance Which Is Available 24/7.</p>
+
+            <h2>Business Hours</h2>
+            <p><strong>Monday-Saturday:</strong> 24/7 Available</p>
+            <p><strong>Sunday:</strong> 4 AM to 11 PM</p>
+
+            <h2>Why Choose Us?</h2>
+            <p>All healthcare facilities can be accessed here under one roof, making UNITY Hospital a one point contact for all your healthcare needs.</p>
+
+            <ul class="info-list">
+                <li>24/7 Ambulance Support</li>
+                <li>Eminent and Experienced Doctors</li>
+                <li>Multiple Options For Treatment</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Reset all error states
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => element.style.display = 'none');
+            
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => input.classList.remove('error'));
+            
+            let isValid = true;
+            
+            // Name validation
+            const name = document.getElementById('name');
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                name.classList.add('error');
+                isValid = false;
+            }
+            
+            // Email validation
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.classList.add('error');
+                isValid = false;
+            }
+            
+            // Purpose validation
+            const purpose = document.getElementById('purpose');
+            if (!purpose.value.trim()) {
+                document.getElementById('purposeError').style.display = 'block';
+                purpose.classList.add('error');
+                isValid = false;
+            }
+            
+            // Mobile validation
+            const mobile = document.getElementById('mobile');
+            if (!mobile.value.trim() || mobile.value.length !== 10 || !/^\d+$/.test(mobile.value)) {
+                document.getElementById('mobileError').style.display = 'block';
+                mobile.classList.add('error');
+                isValid = false;
+            }
+            
+            // Department validation
+            const department = document.getElementById('department');
+            if (!department.value) {
+                document.getElementById('departmentError').style.display = 'block';
+                department.classList.add('error');
+                isValid = false;
+            }
+            
+            // Date validation
+            const date = document.getElementById('date');
+            if (!date.value) {
+                document.getElementById('dateError').style.display = 'block';
+                date.classList.add('error');
+                isValid = false;
+            }
+            
+            // Time validation
+            const time = document.getElementById('time');
+            if (!time.value) {
+                document.getElementById('timeError').style.display = 'block';
+                time.classList.add('error');
+                isValid = false;
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                this.reset();
+                
+                // Scroll to top to see success message
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        function closeSuccessMessage() {
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    </script>
+</body>
+</html>
